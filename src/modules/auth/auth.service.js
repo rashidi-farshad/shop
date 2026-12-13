@@ -1,12 +1,16 @@
 import * as auth from "./auth.repository.js";
 import AppError from "../../utils/AppError.js";
 import argon2 from "argon2";
+import {
+  generateAccessToken,
+  generateRefreshToken,
+} from "../../utils/generateToken.js";
 
 export const register = async (data) => {
   const { firstName, lastName, email, password, phone } = data;
 
-  const isDublicateUser = await auth.isUserExists(email, phone);
-  if (isDublicateUser) {
+  const isDuplicateUser = await auth.isUserExists(email, phone);
+  if (isDuplicateUser) {
     throw new AppError("user already exists", 409);
   }
 
@@ -20,5 +24,17 @@ export const register = async (data) => {
     phone,
   });
 
-  return user;
+  const accessToken = generateAccessToken(user.id);
+  const refreshToken = generateRefreshToken(user.id);
+
+  const hashedRefreshToken = await argon2.hash(refreshToken);
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+  await auth.saveRefreshToken(user.id, hashedRefreshToken, expiresAt);
+
+  return {
+    user,
+    accessToken,
+    refreshToken,
+  };
 };
