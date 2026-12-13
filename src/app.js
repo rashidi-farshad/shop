@@ -3,6 +3,7 @@ import helmet from "helmet";
 import cors from "cors";
 import notFoundHandler from "./middlewares/notFoundHandler.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 const app = express();
 
 //* security
@@ -16,7 +17,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //* routes
-app.use("/api", () => console.log("test"));
+app.use("/auth", authRoutes);
 
 //* not found error handler
 app.use(notFoundHandler);
