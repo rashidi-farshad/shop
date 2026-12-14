@@ -28,3 +28,16 @@ export const getMe = async (req, res) => {
 
   return successResponse(res, user, 200);
 };
+
+export const refresh = async (req, res) => {
+  const { accessToken, refreshToken } = await auth.refresh(
+    req.cookies.refreshToken,
+  );
+
+  res.cookie("refreshToken", refreshToken, {
+    httpOnly: true,
+    sameSite: "lax",
+  });
+
+  successResponse(res, { accessToken }, 200);
+};

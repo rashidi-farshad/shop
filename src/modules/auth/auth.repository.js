@@ -59,3 +59,13 @@ export const getUserById = async (userId) => {
   );
   return rows[0];
 };
+
+export const findRefreshToken = async (userId) => {
+  const { rows } = await pool.query(
+    `SELECT token_hash , expires_at
+     FROM refresh_tokens
+     WHERE user_id = $1`,
+    [userId],
+  );
+  return rows[0];
+};

@@ -1,6 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import notFoundHandler from "./middlewares/notFoundHandler.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import authRoutes from "./modules/auth/auth.routes.js";
@@ -11,6 +12,9 @@ app.use(helmet());
 
 //* cors
 app.use(cors());
+
+//* cookie parser
+app.use(cookieParser());
 
 //* body parsing
 app.use(express.json());
