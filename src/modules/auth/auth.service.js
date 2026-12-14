@@ -125,3 +125,7 @@ export const refresh = async (refreshToken) => {
     refreshToken: newRefreshToken,
   };
 };
+
+export const logOut = async (userId) => {
+  await auth.deleteRefreshToken(userId);
+};

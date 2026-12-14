@@ -69,3 +69,12 @@ export const findRefreshToken = async (userId) => {
   );
   return rows[0];
 };
+
+export const deleteRefreshToken = async (userId) => {
+  const { rows } = await pool.query(
+    `DELETE FROM refresh_tokens
+     WHERE user_id = $1`,
+    [userId],
+  );
+  return rows[0];
+};

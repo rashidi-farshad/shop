@@ -41,3 +41,14 @@ export const refresh = async (req, res) => {
 
   successResponse(res, { accessToken }, 200);
 };
+
+export const logOut = async (req, res) => {
+  await auth.logOut(req.user.id);
+
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    sameSite: "lax",
+  });
+
+  return successResponse(res, { message: "logout successfully" }, 200);
+};
