@@ -23,4 +23,8 @@ export const login = async (req, res) => {
   return successResponse(res, { user, accessToken }, 200);
 };
 
-export const getMe = async (req, res) => {};
+export const getMe = async (req, res) => {
+  const user = await auth.getMe(req.user.id);
+
+  return successResponse(res, user, 200);
+};

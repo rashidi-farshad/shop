@@ -68,3 +68,13 @@ export const login = async (data) => {
     refreshToken,
   };
 };
+
+export const getMe = async (userId) => {
+  const user = await auth.getUserById(userId);
+
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  return user;
+};

@@ -48,3 +48,14 @@ export const findUserByEmailOrPhone = async (identifier) => {
   );
   return rows[0];
 };
+
+export const getUserById = async (userId) => {
+  const { rows } = await pool.query(
+    `SELECT id, first_name, last_name, email, phone, role
+     FROM users
+     WHERE id = $1
+`,
+    [userId],
+  );
+  return rows[0];
+};
