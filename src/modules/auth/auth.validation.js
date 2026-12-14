@@ -7,3 +7,8 @@ export const registerValidation = z.object({
   password: z.string().trim().min(8).max(150),
   phone: z.string().trim().min(10).max(12),
 });
+
+export const loginValidation = z.object({
+  identifier: z.string().trim().min(1),
+  password: z.string().trim().min(8).max(150),
+});
