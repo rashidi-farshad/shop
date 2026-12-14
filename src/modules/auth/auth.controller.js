@@ -11,3 +11,14 @@ export const register = async (req, res) => {
 
   return successResponse(res, { user, accessToken }, 201);
 };
+
+export const login = async (req, res) => {
+  const { user, accessToken, refreshToken } = await auth.login(req.body);
+
+  res.cookie("refreshToken", refreshToken, {
+    httpOnly: true,
+    sameSite: "lax",
+  });
+
+  return successResponse(res, { user, accessToken }, 200);
+};

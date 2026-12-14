@@ -25,10 +25,26 @@ export const create = async ({
   return rows[0];
 };
 
-export const saveRefreshToken = async (userId, refreshToknHash, expiresAt) => {
+export const saveRefreshToken = async (userId, refreshTokenHash, expiresAt) => {
   const { rows } = await pool.query(
-    `INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ($1,$2,$3) RETURNING *`,
-    [userId, refreshToknHash, expiresAt],
+    `INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+     VALUES ($1, $2, $3)
+     ON CONFLICT (user_id)
+     DO UPDATE SET
+       token_hash = EXCLUDED.token_hash,
+       expires_at = EXCLUDED.expires_at
+     RETURNING *`,
+    [userId, refreshTokenHash, expiresAt],
+  );
+
+  return rows[0];
+};
+
+export const findUserByEmailOrPhone = async (identifier) => {
+  const { rows } = await pool.query(
+    `SELECT * FROM users
+     WHERE email = $1 OR phone = $1`,
+    [identifier],
   );
   return rows[0];
 };

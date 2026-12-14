@@ -5,5 +5,6 @@ import { registerValidation } from "./auth.validation.js";
 const router = express.Router();
 
 router.post("/register", validate(registerValidation), auth.register);
+router.post("/login", auth.login);
 
 export default router;
