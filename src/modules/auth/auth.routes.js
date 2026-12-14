@@ -6,5 +6,6 @@ const router = express.Router();
 
 router.post("/register", validate(registerValidation), auth.register);
 router.post("/login", validate(loginValidation), auth.login);
+router.get("/me", auth.getMe);
 
 export default router;
